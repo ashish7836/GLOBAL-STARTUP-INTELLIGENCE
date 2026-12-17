@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Startup Intelligence — Deep Tech Atlas</title>
+<meta name="description" content="A searchable atlas of 1000+ deep-tech companies, startups, government agencies and research institutes across 55 countries — AI, chips, space, robotics, EVs, batteries, nuclear, fusion, solar, materials and more.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#06070a; --bg2:#0a0c12; --ink:#f3f4f1; --muted:#8b91a1; --dim:#5d6373;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.16);
+  --panel:rgba(255,255,255,.028); --panel2:rgba(255,255,255,.05);
+  --mint:#9df0cf; --peri:#a9bcff; --gold:#e6c68b; --rose:#f0a8bd;
+  --radius:16px; --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(120,150,255,.16), transparent 62%),
+    radial-gradient(760px 460px at 92% 2%, rgba(60,220,190,.12), transparent 60%),
+    radial-gradient(1000px 700px at 50% 108%, rgba(230,198,139,.07), transparent 62%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:1;max-width:1420px;margin:0 auto;padding:0 34px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px) saturate(140%);
+  background:linear-gradient(180deg,rgba(6,7,10,.92),rgba(6,7,10,.72));border-bottom:1px solid var(--line)}
+.barin{display:flex;align-items:center;justify-content:space-between;gap:24px;height:66px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.mark{width:34px;height:34px;border-radius:11px;flex:none;position:relative;
+  background:conic-gradient(from 210deg,#9df0cf,#a9bcff,#e6c68b,#9df0cf);
+  box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 8px 26px rgba(120,150,255,.28)}
+.mark::after{content:"";position:absolute;inset:5px;border-radius:7px;background:#07080c;
+  box-shadow:0 0 0 1px rgba(255,255,255,.1) inset}
+.mark::before{content:"";position:absolute;inset:12px;border-radius:50%;
+  background:radial-gradient(circle,#9df0cf,#5f7bff 70%,transparent 72%)}
+.brandtxt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brandtxt b{font-size:13.5px;letter-spacing:.16em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandtxt span{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{padding:8px 13px;border-radius:999px;font-size:12.5px;color:var(--muted);border:1px solid transparent;transition:.2s}
+.nav a:hover{color:var(--ink);border-color:var(--line2);background:var(--panel)}
+.nav a.live{color:#06070a;background:linear-gradient(120deg,var(--mint),var(--peri));font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 64px;position:relative}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.eyebrow .rule{height:1px;width:64px;background:linear-gradient(90deg,var(--line2),transparent)}
+h1{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.02;
+  font-size:clamp(42px,6.4vw,88px);margin:0 0 26px;max-width:17ch}
+h1 em{font-style:italic;color:transparent;background:linear-gradient(100deg,var(--mint),var(--peri) 55%,var(--gold));-webkit-background-clip:text;background-clip:text}
+.lede{max-width:60ch;color:#b9bfcd;font-size:17px;line-height:1.66;margin:0 0 44px}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));padding:22px 24px}
+.stat b{display:block;font-family:var(--mono);font-size:30px;letter-spacing:-.02em;font-weight:500;
+  color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.stat i{display:block;font-style:normal;color:var(--muted);font-size:12.5px;margin-top:8px}
+
+/* ---------- section headers ---------- */
+.sec{padding:74px 0 0;scroll-margin-top:78px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
+  padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.sechead h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,38px);letter-spacing:-.015em;margin:8px 0 0}
+.sechead p{margin:0;max-width:46ch;color:var(--muted);font-size:13.5px;line-height:1.6;text-align:right}
+
+/* ---------- sector atlas ---------- */
+.atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.secard{position:relative;text-align:left;padding:18px 18px 16px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  border:1px solid var(--line);transition:transform .22s ease,border-color .22s,background .22s;
+  font:inherit;color:inherit;overflow:hidden}
+.secard:hover{transform:translateY(-2px);border-color:var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.secard .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.secard .nm{font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.secard .ct{font-family:var(--mono);font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;flex:none}
+.secard .df{color:var(--muted);font-size:12.3px;line-height:1.5;margin:0 0 14px;min-height:37px}
+.secard .track{height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.secard .fill{height:100%;border-radius:2px;transition:width .4s}
+.swatch{width:8px;height:8px;border-radius:3px;flex:none;box-shadow:0 0 10px currentColor}
+
+/* ---------- controls ---------- */
+.controls{position:sticky;top:66px;z-index:50;padding:14px 0 16px;margin-bottom:8px;
+  background:linear-gradient(180deg,var(--bg) 55%,rgba(6,7,10,.86) 78%,transparent);backdrop-filter:blur(10px)}
+.crow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.searchbox{position:relative;flex:1 1 320px;min-width:240px}
+.searchbox input{width:100%;padding:12px 44px 12px 40px;border-radius:11px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.045);color:var(--ink);font:inherit;font-size:14px;outline:none;transition:.2s}
+.searchbox input::placeholder{color:#6a7080}
+.searchbox input:focus{border-color:rgba(157,240,207,.5);background:rgba(157,240,207,.05);box-shadow:0 0 0 3px rgba(157,240,207,.08)}
+.searchbox .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px}
+.searchbox kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);
+  font-size:10px;color:var(--dim);border:1px solid var(--line2);border-radius:5px;padding:2px 6px}
+select{appearance:none;padding:12px 34px 12px 14px;border-radius:11px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.045) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238b91a1'/></svg>") no-repeat right 13px center;
+  color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;outline:none;max-width:200px}
+select:focus{border-color:rgba(157,240,207,.5)}
+.ghost{padding:11px 15px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--muted);
+  font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.ghost:hover{color:var(--ink);border-color:var(--line2);background:var(--panel)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);
+  font-size:12px;cursor:pointer;transition:.18s;font-family:inherit}
+.chip:hover{color:var(--ink);border-color:var(--line2)}
+.chip.on{color:#06070a;background:linear-gradient(120deg,var(--mint),var(--peri));border-color:transparent;font-weight:600}
+.chip .c{opacity:.55;margin-left:6px;font-family:var(--mono);font-size:10.5px}
+.countbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 16px}
+.countbar .n{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.countbar .n b{color:var(--ink);font-weight:500}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 18px 15px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  border:1px solid var(--line);transition:transform .2s ease,border-color .2s,background .2s;cursor:pointer}
+.card:hover{transform:translateY(-2px);border-color:var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.018))}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);white-space:nowrap;flex:none}
+.card h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.card .loc{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--dim);text-transform:uppercase}
+.card p{margin:0;color:#a9b0be;font-size:13.2px;line-height:1.55}
+.card .edge{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:#8f96a6;font-size:12.2px;
+  line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .edge::before{content:"↳ ";color:var(--dim)}
+.card .open{position:absolute;right:14px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--mint);opacity:0;transition:.2s}
+.card:hover .open{opacity:1}
+.more{display:flex;justify-content:center;margin:28px 0 0}
+.more button{padding:13px 26px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+  color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;transition:.2s}
+.more button:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28)}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:14px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;font-weight:600}
+
+/* ---------- method ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.cols h3{font-size:13px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);
+  margin:0 0 12px;font-weight:500}
+.cols p{margin:0 0 14px;color:#a9b0be;font-size:14px;line-height:1.68}
+.cols p b{color:var(--ink);font-weight:600}
+.srclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:6px}
+.srclist a{padding:12px 14px;border:1px solid var(--line);border-radius:11px;font-size:13px;color:#c3c9d6;
+  background:var(--panel);transition:.2s;display:flex;justify-content:space-between;gap:10px}
+.srclist a:hover{border-color:var(--line2);background:var(--panel2);color:var(--ink)}
+.srclist a span{color:var(--dim);font-family:var(--mono);font-size:10px}
+.note{margin-top:26px;padding:18px 20px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(230,198,139,.07),rgba(230,198,139,.02));color:#cfc3a9;font-size:13px;line-height:1.6}
+
+/* ---------- modal ---------- */
+.backdrop{position:fixed;inset:0;z-index:100;display:none;padding:24px;
+  background:rgba(3,4,7,.72);backdrop-filter:blur(14px);overflow:auto}
+.backdrop.on{display:flex;align-items:flex-start;justify-content:center}
+.modal{width:min(760px,100%);margin:auto;border-radius:20px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,#0d1018,#080a0f);box-shadow:0 40px 120px rgba(0,0,0,.7);
+  padding:30px 30px 26px;position:relative;animation:pop .26s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.modal .x{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);
+  background:transparent;color:var(--muted);font-size:17px;cursor:pointer;line-height:1}
+.modal .x:hover{color:var(--ink);background:var(--panel)}
+.modal .kick{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.modal h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;margin:0 0 8px;line-height:1.1}
+.modal .meta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.block{padding:16px 17px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.028)}
+.block.wide{grid-column:1/-1}
+.block h4{margin:0 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:500}
+.block p{margin:0;color:#c2c8d4;font-size:14px;line-height:1.6}
+.block a{color:var(--peri);word-break:break-all}
+.block a:hover{text-decoration:underline}
+.modfoot{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.modfoot .r{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim)}
+
+/* ---------- footer ---------- */
+footer{margin-top:88px;border-top:1px solid var(--line);padding:34px 0 56px;
+  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--dim);font-size:12.5px}
+footer b{color:var(--muted);font-weight:500}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .hero{padding:64px 0 44px}
+  .stats{grid-template-columns:1fr 1fr}
+  .cols,.blocks{grid-template-columns:1fr}
+  .sechead{flex-direction:column;align-items:flex-start}
+  .sechead p{text-align:left}
+  .nav a:not(.live){display:none}
+  .controls{top:60px}
+  .modal{padding:24px 18px 20px}
+}
+@media (max-width:560px){
+  .brandtxt b{font-size:11px;letter-spacing:.1em;overflow:hidden;text-overflow:ellipsis}
+  .brandtxt span{display:none}
+  .mark{width:28px;height:28px}
+  .barin{height:58px;gap:10px}
+  .nav a.live{font-size:11px;padding:7px 12px;white-space:nowrap}
+  .grid{grid-template-columns:1fr}
+  .atlas{grid-template-columns:1fr 1fr}
+  .secard .df{display:none}
+  .stat b{font-size:24px}
+  .searchbox kbd{display:none}
+  select{max-width:none;flex:1}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap barin">
+  <div class="brand">
+    <div class="mark"></div>
+    <div class="brandtxt"><b>GLOBAL STARTUP INTELLIGENCE</b><span>Deep tech atlas · 2026</span></div>
+  </div>
+  <nav class="nav">
+    <a href="#atlas">Sector atlas</a>
+    <a href="#directory">Directory</a>
+    <a href="#method">Method</a>
+    <a class="live" href="https://github.com/ashish7836/GLOBAL-STARTUP-INTELLIGENCE" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span><span class="mono">Worldwide deep-tech directory</span><span class="rule"></span></div>
+    <h1>The companies and labs <em>building</em> the next industrial base.</h1>
+    <p class="lede">A curated atlas of <b>1,001 organisations</b> across <b>55 countries</b> — frontier AI labs, chip fabs and lithography, launch vehicles and satellites, humanoids, electric vehicles, gigafactories, small modular reactors, fusion machines chasing the artificial sun, solar and hydrogen, green steel, critical minerals, and the <b>government agencies and national labs</b> funding all of it.</p>
+    <div class="stats">
+      <div class="stat"><b id="sComp">1,001</b><span>Organisations</span><i>Startups, listed firms, agencies</i></div>
+      <div class="stat"><b id="sCountry">55</b><span>Countries</span><i>Six continents covered</i></div>
+      <div class="stat"><b id="sSector">27</b><span>Sectors</span><i>From lithography to fusion</i></div>
+      <div class="stat"><b id="sPublic">92</b><span>Public bodies</span><i>Agencies and research institutes</i></div>
+    </div>
+  </section>
+
+  <section class="sec" id="atlas">
+    <div class="sechead">
+      <div><span class="mono">Sector atlas</span><h2>Twenty-seven fields, one map</h2></div>
+      <p>Every organisation is classified into one sector. Pick a sector to filter the directory, or scroll on to search across all of them.</p>
+    </div>
+    <div class="atlas" id="atlasGrid"></div>
+  </section>
+
+  <section class="sec" id="directory">
+    <div class="sechead">
+      <div><span class="mono">The directory</span><h2>Search everything</h2></div>
+      <p>Full-text search across names, countries, sectors and descriptions. Filters combine; press <b style="color:var(--muted)">/</b> to jump to search.</p>
+    </div>
+
+    <div class="controls">
+      <div class="crow">
+        <div class="searchbox">
+          <span class="ic">⌕</span>
+          <input id="q" type="search" placeholder="Search company, country, sector, technology…" aria-label="Search organisations" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+        <select id="fSector" aria-label="Filter by sector"><option value="">All sectors</option></select>
+        <select id="fCountry" aria-label="Filter by country"><option value="">All countries</option></select>
+        <select id="fType" aria-label="Filter by organisation type"><option value="">All types</option></select>
+        <select id="fSort" aria-label="Sort order">
+          <option value="az">Sort: A–Z</option>
+          <option value="country">Sort: Country</option>
+          <option value="sector">Sort: Sector</option>
+          <option value="type">Sort: Type</option>
+        </select>
+        <button class="ghost" id="reset">Reset</button>
+      </div>
+      <div class="chips" id="regionChips"></div>
+    </div>
+
+    <div class="countbar">
+      <div class="n" id="count" aria-live="polite"></div>
+      <div class="n" id="activefilters"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="more" id="moreWrap" hidden><button id="more">Show more</button></div>
+  </section>
+
+  <section class="sec" id="method">
+    <div class="sechead">
+      <div><span class="mono">Method &amp; caveats</span><h2>How this was put together</h2></div>
+      <p>Read this before you quote anything in an investment memo.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Scope</h3>
+        <p><b>What is included.</b> Organisations with a real, identifiable technology programme: private startups, listed companies, state-owned enterprises, government agencies and public research institutes. Coverage is concentrated in the 55 countries that host most deep-tech activity, with at least a foothold on every continent.</p>
+        <p><b>What is not.</b> This is a curated map, not a census. There are hundreds of thousands of startups; this edition selects those that define a field or hold a notable technical position. Absence means "not selected", never "does not exist".</p>
+        <h3 style="margin-top:24px">Status and numbers</h3>
+        <p><b>Deliberately qualitative.</b> Funding totals, valuations and headcounts change monthly and are inconsistently disclosed. They are not asserted here. Where a company has failed, restructured or been acquired, the description says so rather than presenting a stale "active" label.</p>
+      </div>
+      <div>
+        <h3>Classification</h3>
+        <p><b>One sector per organisation,</b> chosen by its primary technology. A battery recycler sits under batteries; a chip-equipment maker under equipment, not foundry. Conglomerates are filed where their most distinctive capability lies — Siemens under automation, not grid.</p>
+        <p><b>Types.</b> Startup (venture-backed, often pre-profit), Private company (established, unlisted), Public company, Government (agency, SOE, regulator), Research institute (national lab, non-profit, university institute).</p>
+        <h3 style="margin-top:24px">Verification</h3>
+        <p>Each profile links to the organisation's official site. Confirm funding, ownership, certification and operating status against primary sources — filings, regulators and company announcements — before relying on them. Nothing here is investment, legal or engineering advice.</p>
+      </div>
+    </div>
+
+    <div class="sechead" id="sources" style="margin-top:56px">
+      <div><span class="mono">Sources</span><h2>Where to verify</h2></div>
+      <p>Ecosystem context and primary records used to sanity-check this edition.</p>
+    </div>
+    <div class="srclist">
+      <a href="https://www.wipo.int/global_innovation_index/en/2025/" target="_blank" rel="noopener">WIPO · Global Innovation Index<span>↗</span></a>
+      <a href="https://www.startupblink.com/" target="_blank" rel="noopener">StartupBlink · Ecosystem index<span>↗</span></a>
+      <a href="https://www.crunchbase.com/" target="_blank" rel="noopener">Crunchbase · Funding data<span>↗</span></a>
+      <a href="https://tracxn.com/" target="_blank" rel="noopener">Tracxn · Startup intelligence<span>↗</span></a>
+      <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">US SEC · EDGAR filings<span>↗</span></a>
+      <a href="https://www.iaea.org/" target="_blank" rel="noopener">IAEA · Nuclear status and safeguards<span>↗</span></a>
+      <a href="https://www.iter.org/" target="_blank" rel="noopener">ITER · Fusion programme<span>↗</span></a>
+      <a href="https://www.semiconductors.org/" target="_blank" rel="noopener">SIA · Semiconductor data<span>↗</span></a>
+      <a href="https://www.iea.org/" target="_blank" rel="noopener">IEA · Energy technology tracking<span>↗</span></a>
+      <a href="https://www.space-track.org/" target="_blank" rel="noopener">Space-Track · Orbital catalogues<span>↗</span></a>
+    </div>
+    <div class="note"><b>Data note.</b> Entries are research summaries as of December 2026, compiled from public information about each organisation's own technology and market position. Funding, valuations, certifications and corporate status change quickly — a company described as a startup may have been acquired or wound up since. Treat every line as a starting point and verify against the organisation's official disclosures.</div>
+  </section>
+
+  <footer>
+    <div><b>GLOBAL STARTUP INTELLIGENCE</b> · independent research atlas · single-file HTML, no tracking, works offline</div>
+    <div><span id="footCount">1,001</span> organisations · 27 sectors · 55 countries · December 2026</div>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button class="x" id="mClose" aria-label="Close">×</button>
+    <div class="kick" id="mKick"></div>
+    <h2 id="mTitle"></h2>
+    <div class="meta" id="mMeta"></div>
+    <div class="blocks" id="mBlocks"></div>
+    <div class="modfoot">
+      <a class="ghost" id="mSite" href="#" target="_blank" rel="noopener">Official website ↗</a>
+      <span class="r" id="mRelated"></span>
+    </div>
+  </div>
+</div>
+
+<script id="dataset" type="application/json">__DATA__</script>
+<script>
+const SECTORS = __SECTORS__;
+const TYPES = __TYPES__;
+const DATA = JSON.parse(document.getElementById('dataset').textContent);
+const $ = s => document.querySelector(s);
+
+/* ---------- derived ---------- */
+const sectorKeys = Object.keys(SECTORS);
+const hue = {}; sectorKeys.forEach((k,i)=> hue[k] = Math.round((i*137.508) % 360));
+const bySector = {}; DATA.forEach(d => bySector[d.s] = (bySector[d.s]||0)+1);
+const maxSector = Math.max(...Object.values(bySector));
+const byCountry = {}; DATA.forEach(d => byCountry[d.c] = (byCountry[d.c]||0)+1);
+const regions = ['All regions', ...Array.from(new Set(DATA.map(d=>d.r))).sort((a,b)=> a==='All regions'?-1:b==='All regions'?1:0)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- header stats ---------- */
+$('#sComp').textContent = DATA.length.toLocaleString();
+$('#sCountry').textContent = Object.keys(byCountry).length;
+$('#sSector').textContent = sectorKeys.length;
+const publicBodies = DATA.filter(d=> d.t==='gov' || d.t==='lab').length;
+$('#sPublic').textContent = publicBodies;
+$('#footCount').textContent = DATA.length.toLocaleString();
+
+/* ---------- atlas ---------- */
+$('#atlasGrid').innerHTML = sectorKeys
+  .slice().sort((a,b)=> bySector[b]-bySector[a])
+  .map(k=>{
+    const h = hue[k], c = bySector[k]||0, pct = Math.max(3, Math.round(c/maxSector*100));
+    return `<button class="secard" data-sector="${k}">
+      <div class="row"><div class="nm">${esc(SECTORS[k][0])}</div><div class="ct">${c}</div></div>
+      <p class="df">${esc(SECTORS[k][1])}</p>
+      <div class="track"><div class="fill" style="width:${pct}%;background:hsl(${h} 70% 66%);box-shadow:0 0 10px hsl(${h} 70% 66% / .6)"></div></div>
+    </button>`;
+  }).join('');
+
+/* ---------- filter controls ---------- */
+$('#fSector').innerHTML = '<option value="">All sectors</option>' +
+  sectorKeys.slice().sort((a,b)=> SECTORS[a][0].localeCompare(SECTORS[b][0]))
+    .map(k=>`<option value="${k}">${esc(SECTORS[k][0])} (${bySector[k]||0})</option>`).join('');
+$('#fCountry').innerHTML = '<option value="">All countries</option>' +
+  Object.keys(byCountry).sort().map(c=>`<option value="${esc(c)}">${esc(c)} (${byCountry[c]})</option>`).join('');
+$('#fType').innerHTML = '<option value="">All types</option>' +
+  Object.keys(TYPES).map(t=>`<option value="${t}">${esc(TYPES[t])} (${DATA.filter(d=>d.t===t).length})</option>`).join('');
+$('#regionChips').innerHTML = regions.map(r=>{
+  const n = r==='All regions' ? DATA.length : DATA.filter(d=>d.r===r).length;
+  return `<button class="chip${r==='All regions'?' on':''}" data-region="${esc(r)}">${esc(r)}<span class="c">${n}</span></button>`;
+}).join('');
+
+/* ---------- state ---------- */
+const state = { q:'', sector:'', country:'', type:'', region:'All regions', sort:'az', shown:48 };
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  let arr = DATA.filter(d=>
+    (state.region==='All regions' || d.r===state.region) &&
+    (!state.sector || d.s===state.sector) &&
+    (!state.country || d.c===state.country) &&
+    (!state.type || d.t===state.type) &&
+    (!q || (d.n+' '+d.c+' '+d.r+' '+SECTORS[d.s][0]+' '+d.w+' '+d.e).toLowerCase().includes(q))
+  );
+  const cmp = {
+    az:(a,b)=> a.n.localeCompare(b.n),
+    country:(a,b)=> a.c.localeCompare(b.c) || a.n.localeCompare(b.n),
+    sector:(a,b)=> SECTORS[a.s][0].localeCompare(SECTORS[b.s][0]) || a.n.localeCompare(b.n),
+    type:(a,b)=> TYPES[a.t].localeCompare(TYPES[b.t]) || a.n.localeCompare(b.n)
+  }[state.sort];
+  return arr.sort(cmp);
+}
+
+function tagStyle(s){
+  const h = hue[s];
+  return `background:hsl(${h} 65% 62% / .13);border:1px solid hsl(${h} 65% 62% / .3);color:hsl(${h} 78% 78%)`;
+}
+
+function render(){
+  const arr = filtered();
+  const shown = arr.slice(0, state.shown);
+  $('#grid').innerHTML = shown.length ? shown.map(d=>{
+    const h = hue[d.s];
+    return `<article class="card" data-name="${esc(d.n)}" tabindex="0" role="button" aria-label="Open ${esc(d.n)}">
+      <div class="top">
+        <span class="tag" style="${tagStyle(d.s)}">${esc(SECTORS[d.s][0])}</span>
+        <span class="tp">${esc(TYPES[d.t])}</span>
+      </div>
+      <h3>${esc(d.n)}</h3>
+      <div class="loc">${esc(d.c)} · ${esc(d.r)}</div>
+      <p>${esc(d.w)}</p>
+      <div class="edge">${esc(d.e)}</div>
+      <span class="open">PROFILE ↗</span>
+    </article>`;
+  }).join('') : `<div class="empty" style="grid-column:1/-1"><b>Nothing matches that combination.</b>Try a broader keyword, or reset the filters — the atlas covers 27 sectors across 55 countries.</div>`;
+
+  $('#count').innerHTML = `<b>${arr.length.toLocaleString()}</b> of ${DATA.length.toLocaleString()} organisations`;
+  const f = [];
+  if(state.region!=='All regions') f.push(state.region);
+  if(state.sector) f.push(SECTORS[state.sector][0]);
+  if(state.country) f.push(state.country);
+  if(state.type) f.push(TYPES[state.type]);
+  if(state.q.trim()) f.push('“'+state.q.trim()+'”');
+  $('#activefilters').textContent = f.length ? f.join(' · ') : '';
+  $('#moreWrap').hidden = arr.length <= state.shown;
+  $('#more').textContent = `Show ${Math.min(48, arr.length-state.shown)} more of ${(arr.length-state.shown).toLocaleString()}`;
+}
+
+/* ---------- modal ---------- */
+function open(name){
+  const d = DATA.find(x=>x.n===name); if(!d) return;
+  const h = hue[d.s];
+  $('#mKick').innerHTML = `<span class="tag" style="${tagStyle(d.s)}">${esc(SECTORS[d.s][0])}</span>
+    <span class="tp">${esc(TYPES[d.t])}</span>`;
+  $('#mTitle').textContent = d.n;
+  $('#mMeta').textContent = `${d.c} · ${d.r}`;
+  $('#mBlocks').innerHTML = `
+    <div class="block wide"><h4>What it is</h4><p>${esc(d.w)}</p></div>
+    <div class="block wide"><h4>Why it matters</h4><p>${esc(d.e)}</p></div>
+    <div class="block"><h4>Sector</h4><p>${esc(SECTORS[d.s][0])}<br><span style="color:var(--dim);font-size:12.5px">${esc(SECTORS[d.s][1])}</span></p></div>
+    <div class="block"><h4>Base</h4><p>${esc(d.c)} · ${esc(d.r)}<br><span style="color:var(--dim);font-size:12.5px">${esc(TYPES[d.t])}</span></p></div>`;
+  $('#mSite').href = d.u;
+  $('#mSite').textContent = d.u.replace(/^https?:\/\//,'').replace(/\/$/,'') + ' ↗';
+  const n = bySector[d.s];
+  $('#mRelated').textContent = `${n} in ${SECTORS[d.s][0]}`;
+  $('#backdrop').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  $('#mClose').focus();
+}
+function close(){ $('#backdrop').classList.remove('on'); document.body.style.overflow=''; }
+
+/* ---------- events ---------- */
+$('#q').addEventListener('input', e=>{ state.q=e.target.value; state.shown=48; render(); });
+$('#fSector').addEventListener('change', e=>{ state.sector=e.target.value; state.shown=48; render(); });
+$('#fCountry').addEventListener('change', e=>{ state.country=e.target.value; state.shown=48; render(); });
+$('#fType').addEventListener('change', e=>{ state.type=e.target.value; state.shown=48; render(); });
+$('#fSort').addEventListener('change', e=>{ state.sort=e.target.value; render(); });
+$('#reset').addEventListener('click', ()=>{
+  state.q=''; state.sector=''; state.country=''; state.type=''; state.region='All regions'; state.sort='az'; state.shown=48;
+  $('#q').value=''; $('#fSector').value=''; $('#fCountry').value=''; $('#fType').value=''; $('#fSort').value='az';
+  document.querySelectorAll('#regionChips .chip').forEach(c=>c.classList.toggle('on', c.dataset.region==='All regions'));
+  render();
+});
+$('#regionChips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  state.region = b.dataset.region; state.shown=48;
+  document.querySelectorAll('#regionChips .chip').forEach(c=>c.classList.toggle('on', c===b));
+  render();
+});
+$('#atlasGrid').addEventListener('click', e=>{
+  const b = e.target.closest('.secard'); if(!b) return;
+  state.sector = b.dataset.sector; state.shown=48;
+  $('#fSector').value = state.sector;
+  render();
+  document.getElementById('directory').scrollIntoView({behavior:'smooth', block:'start'});
+});
+$('#grid').addEventListener('click', e=>{
+  const c = e.target.closest('.card'); if(c) open(c.dataset.name);
+});
+$('#grid').addEventListener('keydown', e=>{
+  if(e.key==='Enter' || e.key===' '){ const c=e.target.closest('.card'); if(c){ e.preventDefault(); open(c.dataset.name);} }
+});
+$('#more').addEventListener('click', ()=>{ state.shown += 48; render(); });
+$('#mClose').addEventListener('click', close);
+$('#backdrop').addEventListener('click', e=>{ if(e.target.id==='backdrop') close(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') close();
+  if(e.key==='/' && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='SELECT'){
+    e.preventDefault(); $('#q').focus();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
