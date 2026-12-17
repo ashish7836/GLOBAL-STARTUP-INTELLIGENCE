@@ -36,6 +36,5 @@ tpl = open("template.html").read()
 html = (tpl.replace("__DATA__", data)
            .replace("__SECTORS__", json.dumps(SECTORS))
            .replace("__TYPES__", json.dumps(TYPES)))
-out = "../index.html"
-open(out, "w").write(html)
-print(out, len(html), "bytes")
+open("index.html", "w").write(html)
+print("index.html", len(html), "bytes")

@@ -19,44 +19,85 @@ Every entry answers two questions in a few lines:
 
 Plus its country, region, sector and type (startup, private company, public company, government, research institute), and a link to the official site so any claim can be checked at the source.
 
-**Coverage at a glance**
-
 | | |
 |---|---|
 | Organisations | **1,001** |
 | Countries | **55** |
 | Sectors | **27** |
 | Government agencies & public research institutes | **92** |
-| Total payload | one **~260 KB** HTML file, no dependencies |
+| Payload | one **~288 KB** HTML file, no dependencies |
+
+---
+
+## What makes it feel like a product, not a page
+
+The whole atlas is one file, but it behaves like an application.
+
+| Interaction | How it works |
+|---|---|
+| **Quick search** | `⌘K` / `Ctrl K` opens a command palette over all 1,001 entries — type, arrow to a hit, `↵` opens the profile. `Esc` closes. |
+| **Shortlist** | Star any card (or row). Saves to `localStorage`, survives reloads, opens as a side drawer, and **Copy list** puts the names on your clipboard. |
+| **Two views** | Grid or a dense **List** view for scanning; **Compact** toggles tighter cards when you want density. |
+| **Deep links** | Every filter, sort and view is written to the URL hash — `#s=fusion&c=United+States` is a shareable slice of the atlas. |
+| **Figures that filter** | Click a bar in *Sector depth* or *Country leaderboard*, or a row in the regional legend, and the directory jumps to that slice. |
+| **Profile navigation** | `←` `→` step through the current filtered set inside the modal; **Copy link** shares the entry; peers in the same sector are one click away. |
+| **Surprise me** | Opens a random entry from whatever you are currently looking at. |
+| **Keyboard-first** | `/` focuses search, `Esc` closes any layer, cards are tabbable and open with `Enter`. |
+| **Craft details** | Animated counters, scroll-linked progress line, cursor-tracked glow on cards, staggered reveal on scroll, and a full `prefers-reduced-motion` fallback. |
 
 ---
 
 ## Screenshots
 
-### Sector atlas — 27 fields, one map
-![Sector atlas](screenshots/02-atlas.jpg)
+### 1 · Hero
+![Hero](screenshots/01-hero.jpg)
 
-Every organisation is classified into exactly one sector, chosen by its primary technology. Each card carries the count and a share bar; clicking a sector filters the directory and jumps to it. Space (107), batteries (68) and AI (62) are the deepest columns in this edition.
+Editorial serif against a near-black canvas, aurora gradients that drift with the cursor, film grain, and a stats strip whose sub-labels are computed from the dataset (`411 startups · 378 listed · 120 private`).
 
-### The directory — search and filter
-![Directory with search, filters and cards](screenshots/03-directory.jpg)
+### 2 · Figures — where the density is
+![Figures](screenshots/02-figures.jpg)
 
-Full-text search across name, country, region, sector, description and "why it matters" text. It combines with a sector select, a 55-country select, an organisation-type select, region chips and four sort orders. Cards are rendered 48 at a time with a **Show more** control, so a 1,001-entry dataset stays instant.
+Three charts built from the data at runtime: sector depth, a regional donut, and a country leaderboard. Every bar and legend row is a filter shortcut.
 
-### Filtered — one sector, 30 fusion companies
-![Filtered to fusion and artificial sun](screenshots/04-filtered.jpg)
+### 3 · Sector atlas
+![Sector atlas](screenshots/03-atlas.jpg)
 
-Filters compose. This view is *Fusion & artificial sun*: private ventures (Commonwealth Fusion Systems, Helion, TAE, Zap, Proxima, Tokamak Energy) sitting alongside public programmes (ITER, NIF, EAST, KSTAR, JT-60SA, Wendelstein 7-X).
+Twenty-seven sectors with live counts, share bars in the sector's own hue, and a hover peek at the first entries in each. Clicking a card filters the directory.
 
-### Profile
-![Company profile for Commonwealth Fusion Systems](screenshots/05-profile.jpg)
+### 4 · Directory
+![Directory](screenshots/04-directory.jpg)
 
-A focused panel with the description, the "why it matters" line, sector context, base country and type, a live count of peers in the same sector, and the official site. Close with ×, the backdrop, or Escape.
+Sticky faceted toolbar — search, sector, country, type, sort, compact — plus region chips with counts. Cards carry a sector tag, a country · region · type line, the description and the "why it matters" line.
 
-### Mobile
-<img src="screenshots/06-mobile.jpg" alt="Mobile layout at 430px" width="330">
+### 5 · Filtered to fusion
+![Fusion filter](screenshots/05-filtered.jpg)
 
-The atlas drops to two columns, the grid to one, and the header collapses to the brand and a single action.
+One sector, 30 entries: private ventures beside public programmes. The count bar updates live and the URL hash records the slice.
+
+### 6 · Profile
+![Profile modal](screenshots/06-profile.jpg)
+
+What it is, why it matters, sector definition, base and type, peers in the sector, official site, copy-link and arrow navigation.
+
+### 7 · Shortlist
+![Shortlist drawer](screenshots/07-shortlist.jpg)
+
+A working reading list: star entries anywhere, reopen them later, copy the names out. Stored locally — no account, no server.
+
+### 8 · Command palette
+![Command palette](screenshots/08-palette.jpg)
+
+`⌘K` from anywhere, fuzzy match on names, keyboard-driven.
+
+### 9 · List view
+![List view](screenshots/09-list.jpg)
+
+A dense scannable table when you want to compare across sectors rather than read cards.
+
+### 10 · Mobile
+<img src="screenshots/10-mobile.jpg" alt="Mobile layout at 430px" width="330">
+
+Single-column cards, two-column atlas, stacked controls, full-width drawer.
 
 ---
 
@@ -120,9 +161,9 @@ The atlas drops to two columns, the grid to one, and the header collapses to the
 | France | 49 | | Finland | 10 |
 | South Korea | 33 | | Brazil | 9 |
 | Canada | 30 | | Spain | 9 |
-| | | | Italy | 9 |
+| Denmark | 9 | | Italy | 9 |
 
-The remaining 35 countries — Algeria, Argentina, Austria, Belgium, Chile, Colombia, Czechia, Denmark, Egypt, Ghana, Hong Kong, Indonesia, Ireland, Kazakhstan, Kenya, Lithuania, Luxembourg, Malaysia, Mexico, New Zealand, Nigeria, Norway, Rwanda, Saudi Arabia, Senegal, Singapore, Slovakia, South Africa, Thailand, Tunisia, Turkey, Ukraine, United Arab Emirates, Uruguay, Vietnam — carry the rest.
+The remaining 34 countries — Algeria, Argentina, Austria, Belgium, Chile, Colombia, Czechia, Egypt, Ghana, Hong Kong, Indonesia, Ireland, Kazakhstan, Kenya, Lithuania, Luxembourg, Malaysia, Mexico, New Zealand, Nigeria, Norway, Rwanda, Saudi Arabia, Senegal, Singapore, Slovakia, South Africa, Thailand, Tunisia, Turkey, Ukraine, United Arab Emirates, Uruguay, Vietnam — carry the rest.
 
 ### By organisation type
 
@@ -133,20 +174,6 @@ The remaining 35 countries — Algeria, Argentina, Austria, Belgium, Chile, Colo
 | Private company | 120 |
 | Government agency / SOE / regulator | 66 |
 | Research institute / national lab | 26 |
-
----
-
-## Features
-
-- **1,001 curated entries**, each with a description and a distinct "why it matters" line — no filler rows.
-- **27 sectors** from AI and accelerators to fusion, metallurgy and critical minerals.
-- **Government and academia included as first-class entries**: ISRO, NASA, ESA, DARPA, ITER, NIF, EAST, KSTAR, IAEA, BARC, IGCAR, Fraunhofer, Max Planck, CNRS, CEA, CERN, AIST, RIKEN, A*STAR, ITRI, CSIRO, CSIR (India and South Africa), TÜBİTAK and more.
-- **Honest status**: entries describe companies that failed or were acquired as such — Northvolt's bankruptcy and Lyten's asset purchase, Lilium's collapse, Volocopter's rescue by Wanfeng — instead of a stale "active" badge.
-- **Instant filtering** across seven fields, five filter dimensions and four sorts.
-- **Deliberately no invented numbers.** No funding totals, valuations or headcounts are asserted; funding changes monthly and is inconsistently disclosed. Verify at source.
-- **Single file, zero dependencies** — no CDN, no fonts to fetch, no analytics, no cookies. Works from `file://` with no network.
-- **Accessible**: labelled controls, `aria-live` result count, keyboard-openable cards, dialog semantics, Escape to close, `/` to focus search.
-- **~260 KB total**, one request.
 
 ---
 
@@ -163,19 +190,16 @@ GLOBAL-STARTUP-INTELLIGENCE/
 │   ├── template.html       # the app with __DATA__ / __SECTORS__ placeholders
 │   └── build.py            # injects the data and writes ../index.html
 └── screenshots/
-    ├── 01-hero.jpg
-    ├── 02-atlas.jpg
-    ├── 03-directory.jpg
-    ├── 04-filtered.jpg
-    ├── 05-profile.jpg
-    └── 06-mobile.jpg
+    ├── 01-hero.jpg  02-figures.jpg  03-atlas.jpg  04-directory.jpg
+    ├── 05-filtered.jpg  06-profile.jpg  07-shortlist.jpg
+    └── 08-palette.jpg  09-list.jpg  10-mobile.jpg
 ```
 
 Inside `index.html`:
 
-1. `<style>` — design tokens in `:root` (near-black canvas, hairline borders, mint/periwinkle accents), then layout, atlas, card, control and modal rules.
+1. `<style>` — design tokens in `:root`, then atmosphere (sky gradients, grain, vignette), bar, hero, figures, atlas, toolbar, cards, rows, modal, palette, drawer and responsive rules.
 2. `<script id="dataset" type="application/json">` — the dataset, embedded as JSON.
-3. `<script>` — `SECTORS` and `TYPES` maps, derived counts, the atlas renderer, `filtered()`, `render()`, `open()` and the event wiring.
+3. `<script>` — sector map and hues, derived counts, chart renderers, the atlas, `filtered()` / `render()`, `open()` with peer links, the command palette, the shortlist store, hash routing and the reveal/scroll observers.
 
 ### Data schema
 
@@ -198,7 +222,7 @@ Each of the 1,001 entries is one object with eight short keys:
 | `e` | Why it matters |
 | `u` | Official website |
 
-Short keys keep the file small; the UI expands them. To add an entry, append one object to the JSON array — the atlas counts, hero metrics, country and sector dropdowns, region chips and all filters are derived at runtime, so nothing else needs editing.
+Short keys keep the file small; the UI expands them. Add one object to the array and the atlas counts, hero metrics, dropdowns, chips, charts and filters all pick it up — nothing else to edit.
 
 ---
 
@@ -220,8 +244,6 @@ python3 -m http.server 8000
 ```
 
 ### Rebuilding from source data
-
-The dataset was authored as Python tuples, validated and merged, then injected into the HTML template:
 
 ```bash
 cd data
@@ -252,8 +274,8 @@ Because the app is `index.html` at the root, a push to `main` republishes the si
 - **Scope.** Organisations with an identifiable technology programme: venture-backed startups, listed companies, state-owned enterprises, government agencies and public research institutes. Coverage is concentrated in the 55 countries that host most deep-tech activity, with a foothold on every inhabited continent.
 - **It is a map, not a census.** There are hundreds of thousands of deep-tech companies. This edition selects those that define a field or hold a notable technical position. Absence means "not selected", never "does not exist".
 - **One sector per organisation**, assigned by primary technology. A battery recycler sits under batteries; a lithography maker under equipment rather than foundry; a conglomerate is filed where its most distinctive capability lies.
-- **No invented figures.** Funding, valuation and headcount are not asserted. Where a company has failed, restructured or been acquired, the entry says so.
-- **Dated.** Entries are research summaries as of **December 2026**. Corporate status changes quickly — a startup here may have been acquired or wound up since.
+- **No invented figures.** Funding, valuation and headcount are not asserted. Where a company has failed, restructured or been acquired, the entry says so — Northvolt's bankruptcy and Lyten's asset purchase, Lilium's collapse, Volocopter's rescue by Wanfeng.
+- **Dated.** Entries are research summaries as of **December 2026**. Corporate status changes quickly.
 - **Links.** Each entry points to the organisation's primary public domain. After rebrands, mergers or shutdowns some will redirect or go dark.
 - **Not advice.** Nothing in this repository is investment, legal or engineering advice. Verify material facts against primary sources before relying on them.
 
@@ -274,7 +296,7 @@ Because the app is `index.html` at the root, a push to `main` republishes the si
 
 ## Built with
 
-Plain HTML, CSS and vanilla JavaScript. No frameworks, no build step, no dependencies, no tracking. Type set in system serif and system sans; every colour, count and filter derived in the browser.
+Plain HTML, CSS and vanilla JavaScript. No frameworks, no build step at runtime, no dependencies, no tracking. Every count, chart, hue and filter is derived in the browser from the embedded dataset.
 
 ## License
 
